@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حلويات الملك – بيروت</title>
+  <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:     #B8862E;
+      --gold-lt:  #D9A845;
+      --gold-dk:  #8C6420;
+      --cream:    #FBF6EA;
+      --cream-dk: #F2E8D2;
+      --choc:     #2E1F12;
+      --choc-lt:  #4A3520;
+      --white:    #FFFFFF;
+      --gray:     #7A6E5C;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--cream);
+      color: var(--choc);
+      line-height: 1.8;
+      overflow-x: hidden;
+      direction: rtl;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(251,246,234,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184,134,46,0.2);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%; height: 70px;
+    }
+    .nav-logo {
+      display: flex; flex-direction: column; line-height: 1.3;
+      text-decoration: none;
+    }
+    .nav-logo-main {
+      font-family: 'Markazi Text', serif;
+      font-size: 1.7rem; font-weight: 700;
+      color: var(--choc);
+    }
+    .nav-logo-sub {
+      font-size: 0.7rem; font-weight: 400;
+      color: var(--gold-dk); margin-top: 2px;
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--gray);
+      font-size: 0.92rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold-dk); }
+    .nav-cta {
+      background: var(--choc); color: var(--cream);
+      padding: 0.6rem 1.4rem;
+      font-size: 0.85rem; font-weight: 600;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--gold-dk); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--choc);
+      display: flex; align-items: center;
+      padding: 110px 6% 80px;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-pattern {
+      position: absolute; inset: 0;
+      opacity: 0.08;
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 38px, rgba(184,134,46,0.5) 38px, rgba(184,134,46,0.5) 40px),
+                         repeating-linear-gradient(-45deg, transparent, transparent 38px, rgba(184,134,46,0.5) 38px, rgba(184,134,46,0.5) 40px);
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute; left: 6%; top: 50%;
+      transform: translateY(-50%);
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,134,46,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 660px; }
+
+    .hero-est {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--gold-lt); margin-bottom: 1.5rem;
+    }
+    .hero-est::after { content: ''; display: block; width: 24px; height: 1px; background: var(--gold-lt); }
+
+    .hero h1 {
+      font-family: 'Markazi Text', serif;
+      font-size: clamp(2.8rem, 6.5vw, 4.8rem);
+      font-weight: 700; line-height: 1.25;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: normal; color: var(--gold-lt); }
+
+    .hero-tagline {
+      font-size: 1.1rem; color: rgba(251,246,234,0.7);
+      font-weight: 400; max-width: 480px;
+      line-height: 1.9; margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold); color: var(--choc);
+      padding: 0.95rem 2.1rem;
+      font-weight: 700; font-size: 0.95rem;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 9px;
+      transition: background .2s, transform .2s;
+    }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); }
+    .btn-outline-light {
+      border: 1px solid rgba(251,246,234,0.25);
+      color: rgba(251,246,234,0.8);
+      padding: 0.95rem 2.1rem;
+      font-size: 0.95rem; font-weight: 500;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline-light:hover { border-color: var(--gold-lt); color: var(--gold-lt); }
+
+    .hero-stats {
+      display: flex; gap: 2.75rem; margin-top: 4rem;
+      padding-top: 2.25rem;
+      border-top: 1px solid rgba(184,134,46,0.2);
+    }
+    .hs-n { font-family: 'Markazi Text', serif; font-size: 2.1rem; font-weight: 700; color: var(--gold-lt); line-height: 1; }
+    .hs-l { font-size: 0.78rem; color: rgba(251,246,234,0.5); margin-top: 5px; }
+
+    /* ── SHARED ── */
+    .section { padding: 100px 6%; }
+    .eyebrow {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--gold-dk); margin-bottom: 0.7rem;
+    }
+    .eyebrow::after { content: ''; width: 20px; height: 1px; background: var(--gold-dk); }
+    .sec-title {
+      font-family: 'Markazi Text', serif;
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      font-weight: 700;
+      color: var(--choc); line-height: 1.25;
+      margin-bottom: 0.85rem;
+    }
+    .sec-sub {
+      font-size: 1rem; color: var(--gray);
+      max-width: 520px; font-weight: 400;
+      line-height: 1.9; margin-bottom: 3.5rem;
+    }
+
+    /* ── MENU ── */
+    .menu-section { background: var(--cream-dk); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .menu-card {
+      background: var(--white);
+      border-radius: 4px;
+      padding: 1.75rem 1.5rem;
+      border: 1px solid rgba(184,134,46,0.15);
+      position: relative; overflow: hidden;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute; top: 0; right: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+      opacity: 0; transition: opacity .25s;
+    }
+    .menu-card:hover { box-shadow: 0 10px 32px rgba(46,31,18,0.1); transform: translateY(-3px); }
+    .menu-card:hover::before { opacity: 1; }
+    .mc-cat { font-size: 0.75rem; font-weight: 600; color: var(--gold-dk); margin-bottom: 0.6rem; }
+    .mc-name { font-family: 'Markazi Text', serif; font-size: 1.45rem; font-weight: 700; color: var(--choc); margin-bottom: 0.5rem; }
+    .mc-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.85; }
+
+    /* ── ABOUT ── */
+    .about-section { background: var(--cream); }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+    .about-visual { position: relative; }
+    .about-card {
+      background: var(--choc);
+      border-radius: 4px;
+      padding: 3rem;
+      position: relative; overflow: hidden;
+    }
+    .about-card::after {
+      content: '';
+      position: absolute; bottom: -50px; left: -50px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(184,134,46,0.12);
+    }
+    .ac-label { font-size: 0.78rem; font-weight: 600; color: var(--gold-lt); margin-bottom: 1.25rem; }
+    .ac-quote { font-family: 'Markazi Text', serif; font-size: 1.75rem; font-weight: 700; line-height: 1.5; color: var(--cream); margin-bottom: 1.25rem; }
+    .ac-body { font-size: 0.95rem; color: rgba(251,246,234,0.55); line-height: 1.9; }
+    .about-badge {
+      position: absolute; bottom: -18px; right: 32px;
+      background: var(--gold); color: var(--choc);
+      padding: 1rem 1.4rem; text-align: center;
+    }
+    .about-badge strong { display: block; font-family: 'Markazi Text', serif; font-size: 1.8rem; font-weight: 700; line-height: 1; }
+    .about-badge span { font-size: 0.72rem; font-weight: 600; }
+
+    .about-right .sec-sub { margin-bottom: 2rem; }
+    .about-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 2.5rem; }
+    .about-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.95rem; color: var(--gray); line-height: 1.7;
+    }
+    .about-list li::after {
+      content: ''; display: block; flex-shrink: 0;
+      width: 6px; height: 6px; margin-top: 8px;
+      background: var(--gold); transform: rotate(45deg);
+    }
+
+    /* ── LOCATION ── */
+    .location-section { background: var(--cream-dk); }
+    .location-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start;
+    }
+    .loc-row { margin-bottom: 2rem; }
+    .loc-row h4 { font-size: 0.78rem; font-weight: 600; color: var(--gold-dk); margin-bottom: 0.5rem; }
+    .loc-row p { font-size: 1rem; color: var(--choc); font-weight: 600; }
+    .loc-row .sub { font-size: 0.88rem; color: var(--gray); margin-top: 3px; }
+
+    .wa-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: var(--white);
+      padding: 0.95rem 1.85rem;
+      font-weight: 700; font-size: 0.92rem;
+      border-radius: 2px;
+      text-decoration: none; margin-top: 0.5rem;
+      transition: background .2s, transform .2s;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.3);
+    }
+    .wa-btn:hover { background: #1dba57; transform: translateY(-2px); }
+
+    .map-card {
+      background: var(--choc);
+      border-radius: 4px;
+      height: 320px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative; overflow: hidden; gap: 0.75rem;
+    }
+    .map-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      opacity: 0.1;
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 28px, rgba(184,134,46,0.6) 28px, rgba(184,134,46,0.6) 30px),
+                         repeating-linear-gradient(-45deg, transparent, transparent 28px, rgba(184,134,46,0.6) 28px, rgba(184,134,46,0.6) 30px);
+    }
+    .map-pin {
+      position: relative; z-index: 2;
+      width: 46px; height: 46px;
+      background: var(--gold);
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(45deg);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(184,134,46,0.4);
+    }
+    .map-pin::after { content: ''; width: 14px; height: 14px; background: var(--choc); border-radius: 50%; transform: rotate(-45deg); }
+    .map-name { position: relative; z-index: 2; font-family: 'Markazi Text', serif; font-size: 1.5rem; font-weight: 700; color: var(--cream); margin-top: 0.5rem; }
+    .map-sub { position: relative; z-index: 2; font-size: 0.85rem; color: rgba(251,246,234,0.5); }
+    .map-pluscode { position: relative; z-index: 2; font-size: 0.78rem; color: var(--gold-lt); letter-spacing: 0.03em; margin-top: 0.25rem; direction: ltr; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--choc);
+      padding: 2.5rem 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { font-family: 'Markazi Text', serif; font-size: 1.3rem; font-weight: 700; color: var(--cream); }
+    .footer-logo span { color: var(--gold-lt); font-size: 0.8rem; display: block; margin-top: 2px; font-family: 'Cairo', sans-serif; }
+    footer p { font-size: 0.85rem; color: rgba(251,246,234,0.4); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.85rem; color: rgba(251,246,234,0.4); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold-lt); }
+
+    /* ── FLOATING WA ── */
+    .wa-float {
+      position: fixed; bottom: 28px; left: 28px; z-index: 200;
+      background: #25D366; width: 58px; height: 58px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      text-decoration: none; transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float::after {
+      content: 'احجز عبر واتساب';
+      position: absolute; left: 70px;
+      background: var(--choc); color: var(--cream);
+      font-size: 0.8rem; font-weight: 500;
+      padding: 0.4rem 0.9rem; border-radius: 2px;
+      white-space: nowrap; opacity: 0;
+      pointer-events: none; transition: opacity .2s;
+    }
+    .wa-float:hover::after { opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { padding: 100px 6% 60px; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      .about-inner, .location-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-badge { position: static; display: inline-block; margin-top: 1.5rem; }
+      .section { padding: 70px 6%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-main">حلويات الملك</span>
+    <span class="nav-logo-sub">AlMalek Sweets</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">المنيو</a></li>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#location">الموقع</a></li>
+  </ul>
+  <a href="https://wa.me/96176800836" target="_blank" class="nav-cta">احجز الآن</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-est">حلويات عربية أصيلة · بيروت</div>
+    <h1>حلاوة <em>على أصولها</em></h1>
+    <p class="hero-tagline">حلويات عربية تقليدية بطعم البيت — كنافة دسمة، بقلاوة طازة، وحلاوة الجبن المشهورة يلي بترجّع الزباين كل مرة.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/96176800836" target="_blank" class="btn-gold">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.134.558 4.133 1.532 5.865L0 24l6.322-1.508A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.366l-.359-.213-3.729.888.906-3.633-.233-.373A9.818 9.818 0 1112 21.818z"/></svg>
+        احجز عبر واتساب
+      </a>
+      <a href="#menu" class="btn-outline-light">شوف المنيو</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hs-n">4.1★</div>
+        <div class="hs-l">113 تقييم</div>
+      </div>
+      <div>
+        <div class="hs-n">11:30</div>
+        <div class="hs-l">مفتوح لحتى مساءً</div>
+      </div>
+      <div>
+        <div class="hs-n">بيروت</div>
+        <div class="hs-l">لبنان</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section section" id="menu">
+  <div class="eyebrow">من مطبخنا</div>
+  <h2 class="sec-title">المنيو والأطباق المميزة</h2>
+  <p class="sec-sub">حلويات عربية أصيلة، طازة كل يوم — معروفين ببيروت بالكنافة وحلاوة الجبن.</p>
+
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="mc-cat">طبق مميز</div>
+      <div class="mc-name">حلاوة الجبن</div>
+      <div class="mc-desc">أكتر طبق محبوب عنا — جبنة طرية ملفوفة بالقطر. هيدا السبب يلي بيرجّع الزباين دايماً.</div>
+    </div>
+    <div class="menu-card">
+      <div class="mc-cat">طبق مميز</div>
+      <div class="mc-name">كنافة</div>
+      <div class="mc-desc">سخنة، جبنية، وذهبية اللون — المفضلة عند أهل بيروت، طازة من الصينية.</div>
+    </div>
+    <div class="menu-card">
+      <div class="mc-cat">حلويات عربية</div>
+      <div class="mc-name">بقلاوة</div>
+      <div class="mc-desc">طبقات رقيقة من العجين، المكسرات، والقطر، مخبوزة لحد اللون الذهبي المقرمش.</div>
+    </div>
+    <div class="menu-card">
+      <div class="mc-cat">حلويات عربية</div>
+      <div class="mc-name">حلويات بالمكسرات</div>
+      <div class="mc-desc">تشكيلة واسعة من الحلويات بالمكسرات، مثالية للمشاركة أو الهدايا.</div>
+    </div>
+    <div class="menu-card">
+      <div class="mc-cat">مثلجات</div>
+      <div class="mc-name">بوظة</div>
+      <div class="mc-desc">بوظة عربية كلاسيكية، دسمة وغنية، بتنقدّم بالكاسة.</div>
+    </div>
+    <div class="menu-card">
+      <div class="mc-cat">حلويات</div>
+      <div class="mc-name">كاتو</div>
+      <div class="mc-desc">كاتو طازة لكل المناسبات العادية أو الخاصة.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section section" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-card">
+        <div class="ac-label">محبوبين من أهل بيروت</div>
+        <div class="ac-quote">"حلاوة الجبن عندهم طيبة كتير."</div>
+        <p class="ac-body">من كتير سنين، حلويات الملك صارت محطة أساسية للحلويات العربية ببيروت — معروفين بالأسعار المنيحة، الوصفات الأصيلة، والطعم يلي برجّع الزباين كل مرة.</p>
+      </div>
+      <div class="about-badge">
+        <strong>4.1★</strong>
+        <span>113 تقييم</span>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="eyebrow">مين نحنا</div>
+      <h2 class="sec-title">عنوان أساسي بحلويات بيروت</h2>
+      <p class="sec-sub">أجيال كتيرة بتمر على حلويات الملك لطبق كنافة أصيل أو علبة بقلاوة عالبيت.</p>
+      <ul class="about-list">
+        <li>حلويات عربية أصيلة، بتنحضّر طازة كل يوم</li>
+        <li>مشهورين بالكنافة وحلاوة الجبن</li>
+        <li>أسعار منيحة على حلويات بجودة عالية</li>
+        <li>مفتوحين كل يوم لحتى الساعة 11:30 مساءً</li>
+        <li>تقييم 4.1★ من أصل 113 تقييم</li>
+      </ul>
+      <a href="https://wa.me/96176800836" target="_blank" class="btn-gold" style="display:inline-flex; align-items:center; gap:8px;">
+        احجز عبر واتساب
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section section" id="location">
+  <div class="eyebrow">لاقينا</div>
+  <h2 class="sec-title">زورونا</h2>
+  <div class="location-inner" style="margin-top:2.5rem;">
+    <div>
+      <div class="loc-row">
+        <h4>العنوان</h4>
+        <p>بيروت، لبنان</p>
+        <p class="sub">Plus Code: VGF3+PJ Beirut</p>
+      </div>
+      <div class="loc-row">
+        <h4>رقم الهاتف</h4>
+        <p>76 800 836</p>
+        <p class="sub">احجزوا أو اسألوا عن التوفر</p>
+      </div>
+      <div class="loc-row">
+        <h4>أوقات الدوام</h4>
+        <p>كل يوم: مفتوح حتى 11:30 مساءً</p>
+        <p class="sub">بيصير في زحمة شوي بمعظم بعد الظهر</p>
+      </div>
+      <a href="https://wa.me/96176800836" target="_blank" class="wa-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.134.558 4.133 1.532 5.865L0 24l6.322-1.508A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.366l-.359-.213-3.729.888.906-3.633-.233-.373A9.818 9.818 0 1112 21.818z"/></svg>
+        احجز عبر واتساب
+      </a>
+    </div>
+    <div class="map-card">
+      <div class="map-pin"></div>
+      <div class="map-name">حلويات الملك</div>
+      <div class="map-sub">بيروت، لبنان</div>
+      <div class="map-pluscode">VGF3+PJ Beirut</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    حلويات الملك
+    <span>AlMalek Sweets</span>
+  </div>
+  <div class="footer-links">
+    <a href="#menu">المنيو</a>
+    <a href="#about">من نحن</a>
+    <a href="#location">الموقع</a>
+  </div>
+  <p>© 2025 حلويات الملك · بيروت</p>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/96176800836" target="_blank" class="wa-float" aria-label="احجز عبر واتساب">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.134.558 4.133 1.532 5.865L0 24l6.322-1.508A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.366l-.359-.213-3.729.888.906-3.633-.233-.373A9.818 9.818 0 1112 21.818z"/></svg>
+</a>
+
+</body>
+</html>
